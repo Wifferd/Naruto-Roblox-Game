@@ -1,0 +1,299 @@
+{
+  "version": 2,
+  "skills": {
+    "roblox": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox/SKILL.md",
+      "computedHash": "364a528e891dd7e4b8705f18db1caa57d069b8f4deb59b69ccbd861a2d88ba82"
+    },
+    "roblox-analytics": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/design/roblox-analytics/SKILL.md",
+      "computedHash": "be43f6fb84f83d3d5300dba94b2c015e905e9a2ebafb2658da834ad60ec9f4af"
+    },
+    "roblox-animation": {
+      "source": "SyphoDev-yt/roblox-ai-skills",
+      "commit": "5aad881d1e6553cc3671ad549fdf01b8191bdc37",
+      "sourceType": "github",
+      "skillPath": "skills/roblox-animation/SKILL.md",
+      "computedHash": "807fd7020ccf7132541ee919136606ff25dc833892c7148ab058ec02aa4f792c"
+    },
+    "roblox-animation-vfx": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/gameplay/roblox-animation-vfx/SKILL.md",
+      "computedHash": "0d5ffc5d33c95ef7f7fc8cd4756f388df79654665599dd658082975885a7d72b"
+    },
+    "roblox-architecture": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/core/roblox-architecture/SKILL.md",
+      "computedHash": "c186b9060d9042f8927aa4a544dfcaff30638cf6fff53c8e5b446ba8e95249b7"
+    },
+    "roblox-audio": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-audio/SKILL.md",
+      "computedHash": "4942751e0540fd7a60a9d962392003d1fdf1893f2e8f9d60dc8861e40d354173"
+    },
+    "roblox-build-orchestrator": {
+      "source": "SyphoDev-yt/roblox-ai-skills",
+      "commit": "5aad881d1e6553cc3671ad549fdf01b8191bdc37",
+      "sourceType": "github",
+      "skillPath": "skills/roblox-build-orchestrator/SKILL.md",
+      "computedHash": "6558e2bc6b9553eed0cd2917b0890097338d2f8c07d546ca04438ebb8aece314"
+    },
+    "roblox-building": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/gameplay/roblox-building/SKILL.md",
+      "computedHash": "124942e2d0e3db291a2cb52d186fb087db2cacb622d368b8a85ecaa32d3e5e3c"
+    },
+    "roblox-camera": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/gameplay/roblox-camera/SKILL.md",
+      "computedHash": "d9e24f19d36454d835da0a87c0148f126bb92e41509adc0ab9f85664b96c9a68"
+    },
+    "roblox-cloud": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/tools/roblox-cloud/SKILL.md",
+      "computedHash": "59bf9951cdb197a2ea7bf99ee27e254b102ab118f52cfe9a1932aa0d4e24b62a"
+    },
+    "roblox-code": {
+      "source": "SyphoDev-yt/roblox-ai-skills",
+      "commit": "5aad881d1e6553cc3671ad549fdf01b8191bdc37",
+      "sourceType": "github",
+      "skillPath": "skills/roblox-code/SKILL.md",
+      "computedHash": "6d90f893716a1dd4f09597693c21f84a375c1fd416c6828ef14840ddb742463d"
+    },
+    "roblox-core": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-core/SKILL.md",
+      "computedHash": "fde8e424b9245e81c6c7d1eafeeb0dca0c11b11f86f9c0738c9abf8aab75f09e"
+    },
+    "roblox-data": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/core/roblox-data/SKILL.md",
+      "computedHash": "61a7d5bc23d7956fa8b8dd8c13b1c6c706b69f2cc0dce70b244f16456d456040"
+    },
+    "roblox-datastores": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-datastores/SKILL.md",
+      "computedHash": "6a0f66ebe75215006c762054740955feaa496691837e69c54758fa68b730b03b"
+    },
+    "roblox-debugging": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/tools/roblox-debugging/SKILL.md",
+      "computedHash": "5ccb618eb94020d1b9cf25487df52e651fc3fc4174306bf27d2884f7c9b38c69"
+    },
+    "roblox-game": {
+      "source": "brockmartin/roblox-game-skill",
+      "commit": "3f38c3f6cce34d325b7e504bb7f39f41051d4c47",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "783bcae5527e61c1cd026bc0de542bbb59390d363132c10d7e860001753f9e54"
+    },
+    "roblox-gamepasses": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-gamepasses/SKILL.md",
+      "computedHash": "1a59f4cb61355a519fa33b9c0cfd1cd02b79244be54da4f673d8b58f8fda4c8d"
+    },
+    "roblox-growth": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/design/roblox-growth/SKILL.md",
+      "computedHash": "46eba4c7d92e5953b1ce3087c94f4e902fb057a95a94f0e3cfd91111123f4e00"
+    },
+    "roblox-input": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/gameplay/roblox-input/SKILL.md",
+      "computedHash": "30bdaaba52db5b2ee0b810304f063879217e196679d82140723bd7932a4b4ab2"
+    },
+    "roblox-luau": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "sourceType": "github",
+      "skillPath": "skills/other-engines/roblox-luau/SKILL.md",
+      "computedHash": "fb2cfda9647643539969e987adaba6e77961e62265df5e8ce2a5b15c3359b8d0"
+    },
+    "roblox-mcp": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-mcp/SKILL.md",
+      "computedHash": "bca3fcc7be10ea6c5fda6dba2bf7dac4622f5ef6ac647608a33c5c2531ab3c08"
+    },
+    "roblox-monetization": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/design/roblox-monetization/SKILL.md",
+      "computedHash": "9d678b0bf19a4f8e98bca755a53a93d981d867eac7fd488fbfa10a23e1c389b6"
+    },
+    "roblox-networking": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-networking/SKILL.md",
+      "computedHash": "152c755d9c81be609b3c33917141fae1a0a3c20dc5f33c3e17b14ca6c35bc883"
+    },
+    "roblox-npc-ai": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/gameplay/roblox-npc-ai/SKILL.md",
+      "computedHash": "f3f6611af95b67234ecf535c9153fef2dcb9e427c32228007b13fc452a0ec13d"
+    },
+    "roblox-npcs": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-npcs/SKILL.md",
+      "computedHash": "df44ffc971f882eb5bf556d983dd166a637af85db38e824116e699f8e6230d29"
+    },
+    "roblox-open-cloud": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-open-cloud/SKILL.md",
+      "computedHash": "379075e6f6efab23a14bc96e316e576e83875f8f2c9d3e0d2bdc7c1ee73612c7"
+    },
+    "roblox-performance": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/core/roblox-performance/SKILL.md",
+      "computedHash": "61c69777131ec7c324fb7b7fcfb62bf6e1217911654cca03466c9b306af90515"
+    },
+    "roblox-physics": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-physics/SKILL.md",
+      "computedHash": "7a7a52ccb30bfbd0c12bee534321e9757938fc60ec695dae3790bb5a9cbdfdab"
+    },
+    "roblox-publish-checklist": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/tools/roblox-publish-checklist/SKILL.md",
+      "computedHash": "c0c6ad88731d96da29c44ffe851c44368f869ffda07f2719a1480b6f6f230803"
+    },
+    "roblox-rojo": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-rojo/SKILL.md",
+      "computedHash": "83af474a8604994fb6adbd8518b9d1b43c350f5de311c886349c6807b9ee8231"
+    },
+    "roblox-security": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/core/roblox-security/SKILL.md",
+      "computedHash": "ececf109d1862feb08c0eda78608ddcbc7eb4a3aa620a54edc6a9b6ba5064912"
+    },
+    "roblox-sfx": {
+      "source": "SyphoDev-yt/roblox-ai-skills",
+      "commit": "5aad881d1e6553cc3671ad549fdf01b8191bdc37",
+      "sourceType": "github",
+      "skillPath": "skills/roblox-sfx/SKILL.md",
+      "computedHash": "22d9552b806efea0ef280d2c4e39f6be3678389dd4338b0f1510da038408cb63"
+    },
+    "roblox-skills-setup": {
+      "source": "SyphoDev-yt/roblox-ai-skills",
+      "commit": "5aad881d1e6553cc3671ad549fdf01b8191bdc37",
+      "sourceType": "github",
+      "skillPath": "skills/roblox-skills-setup/SKILL.md",
+      "computedHash": "24af52c03d79cf6328324372bd2deb44aa6ce1130b20add12e0999f2a5d8cce3"
+    },
+    "roblox-studio-mcp": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/tools/roblox-studio-mcp/SKILL.md",
+      "computedHash": "783c4928632ced552e1f34a422550d6d4cd568988f0cd00fddb4c43f01e412f6"
+    },
+    "roblox-teleport": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-teleport/SKILL.md",
+      "computedHash": "82855f569de2962695c6f5d84ff18ff1f4d06f419ed6613391a14193001945b0"
+    },
+    "roblox-testing": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-testing/SKILL.md",
+      "computedHash": "6c7d0752a0f4b47a092d215b90b648bcf8b52d66679ed38f4f54651471ea17f3"
+    },
+    "roblox-text": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/gameplay/roblox-text/SKILL.md",
+      "computedHash": "ec7f7a8730e53c6659ad7bd78387e0444948c34f7ade48847ac7b7503bdd981b"
+    },
+    "roblox-texture-gen": {
+      "source": "SyphoDev-yt/roblox-ai-skills",
+      "commit": "5aad881d1e6553cc3671ad549fdf01b8191bdc37",
+      "sourceType": "github",
+      "skillPath": "skills/roblox-texture-gen/SKILL.md",
+      "computedHash": "ff8f6b299a96f77efdf24afd23386bf20ca3fa03e359cf5264e9daf65ac86401"
+    },
+    "roblox-tooling": {
+      "source": "TabooHarmony/roblox-brain",
+      "commit": "22ea420a017d5f9543678b4c59659c110330f586",
+      "sourceType": "github",
+      "skillPath": "skills/tools/roblox-tooling/SKILL.md",
+      "computedHash": "1035d06f16822b579c4156077de955b2ef2ac37d6fcd464efac8fba39b8c42c6"
+    },
+    "roblox-ui": {
+      "source": "SyphoDev-yt/roblox-ai-skills",
+      "commit": "5aad881d1e6553cc3671ad549fdf01b8191bdc37",
+      "sourceType": "github",
+      "skillPath": "skills/roblox-ui/SKILL.md",
+      "computedHash": "591a5960b1dd8764cc5ab8ce903b8253e4b2207458f0a1658e55088c6a9605a0"
+    },
+    "roblox-user-interfaces": {
+      "source": "nonlooped/roblox-suite",
+      "commit": "c714ea4809857161350995c70b30a878024010b9",
+      "sourceType": "github",
+      "skillPath": "roblox-user-interfaces/SKILL.md",
+      "computedHash": "b0a29d89a8b2f380b6a39d1f01f79bf33be752b5a6846e80071c25c6e12f6d9d"
+    },
+    "roblox-vfx": {
+      "source": "SyphoDev-yt/roblox-ai-skills",
+      "commit": "5aad881d1e6553cc3671ad549fdf01b8191bdc37",
+      "sourceType": "github",
+      "skillPath": "skills/roblox-vfx/SKILL.md",
+      "computedHash": "61a9ff5f64b5cbadb85fea2f29b8fc053590f523f16d7d0c9112740b4caf5a0d"
+    }
+  }
+}
