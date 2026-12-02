@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "roblox-skills": {
+      "source": {
+        "source": "github",
+        "repo": "JoCoding-Inc/roblox-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "roblox-skills@roblox-skills": true
+  }
+}
