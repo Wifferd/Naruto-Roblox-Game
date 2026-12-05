@@ -5,7 +5,9 @@ This repo holds the plans, skills and helper scripts for **NLO**, an exploration
 ## How work happens here
 - Building is done **directly in Roblox Studio through the Roblox Studio MCP server** (tools like `list_roblox_studios`, `execute_luau`, `inspect_instance`). This only works in a **local** Claude session on the computer running Studio.
 - At the start of a session, check the Studio MCP tools are connected and call `list_roblox_studios` to confirm the NLO place is the one open. If no Studio tools are available, say so and tell the user to enable it in Studio (Assistant → … → Manage MCP Servers → Enable Studio as MCP server, then Quick connect) instead of guessing or writing paste-in scripts.
-- Use the Roblox skills in `.claude/skills/` (start with `roblox-studio-mcp` and `roblox-building`).
+- Load the `nlo-style` skill first in every session (NLO's taste, family rules and working rules), then the Roblox skills in `.claude/skills/` (start with `roblox-studio-mcp` and `roblox-building`).
+- Refine work runs from the briefs in `docs/briefs/` (one session at a time). Studio agents for review and assets are in `.claude/agents/` (`nlo-art-director`, `nlo-qa-tester`, `nlo-blender-artist`, `nlo-audio-director`, `nlo-narrative-designer`); only the session itself writes to Studio.
+- Tool setup (Blender MCP, ACE-Step music, Audio2Face status): `docs/NLO-ai-toolchain.md`.
 
 ## Plans
 - `docs/NLO-1-master-plan.md` is the master plan and the contract: ground top at Y = 0, zone rectangles, entrance points, style and movement rules.
