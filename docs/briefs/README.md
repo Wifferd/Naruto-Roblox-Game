@@ -19,6 +19,7 @@ Run them **one at a time**: only one session writes to Studio at once.
 | 08 | Family check and performance | none | all the others |
 | 09 | Village kit: fill the empty areas | none (meshes are done) | run it before 08 |
 | 10 | Academy, Library and Hospital: swap in the new meshes | none (meshes are done) | run it before 08; replaces those three in 01 |
+| 11 | Main Gate and Exam Arena: swap in the new meshes | none (meshes are done) | run it before 08; replaces those two in 01 |
 
 Setup for Blender MCP and ComfyUI: `docs/NLO-ai-toolchain.md`.
 

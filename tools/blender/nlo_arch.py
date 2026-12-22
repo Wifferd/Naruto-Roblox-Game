@@ -174,15 +174,16 @@ class Arch(Kit):
         d = run * (n + 0.4)
         self.solid([(x + s * w / 2, *p) for s in (-1, 1) for p in ((y - d, 0), (y + 0.2, h), (y + 0.2, 0))])
 
-    def irimoya(self, z, ax, ay, bx, by, h1, h2, lift, col, rib=3.0, rr=0.46, orn=2.0, wall="plaster", soffit="wood_dark", rafters=5.0):
+    def irimoya(self, z, ax, ay, bx, by, h1, h2, lift, col, rib=3.0, rr=0.46, orn=2.0, wall="plaster", soffit="wood_dark", rafters=5.0, th=0.6,
+                rafter=(0.4, 0.45), beef=1.0):
         """Hip-and-gable roof: a skirt up to bx x by, then a gable on top. Returns the ridge height."""
-        self.roof(z, ax, ay, bx, h1, lift, col=col, th=0.6, rib=rib, rr=rr, nt=2, ns=8, ornament=orn, ridge=False, ty=by, rafters=rafters,
-                  soffit=soffit, collide=True)
+        self.roof(z, ax, ay, bx, h1, lift, col=col, th=th, rib=rib, rr=rr, nt=2, ns=8, ornament=orn, ridge=False, ty=by, rafters=rafters,
+                  soffit=soffit, collide=True, rafter=rafter)
         g = z + h1
         self.roof(g - 0.1, bx + 1.6, by + 0.5, bx + 1.6, h2, lift * 0.25, col=col, th=0.5, rib=rib, rr=rr, ns=6, gable=True, ornament=orn,
                   soffit=soffit, collide=True)
         for s in (-1, 1):
-            self.gable_wall(s * (bx - 0.6), g - 0.6, by + 0.2, g - 0.1, by + 0.5, h2, 0.5, wall)
+            self.gable_wall(s * (bx - 0.6), g - 0.6, by + 0.2, g - 0.1, by + 0.5, h2, 0.5, wall, beef)
         return g + h2
 
     def plate(self, hx, hy, z0, z, ax, ay, tx, ty, h, th=0.5, sides="NSEW", col="plaster"):
@@ -207,7 +208,7 @@ class Arch(Kit):
                 faces += [[a + u, a + v, b + v, b + u] for u, v in ((0, 1), (1, 3), (3, 2), (2, 0))]
             self.add(verts, faces, col, jitter=0, ao=0.5)
 
-    def gable_wall(self, x, z0, hw, z, ay, h, th=0.5, wall="plaster"):
+    def gable_wall(self, x, z0, hw, z, ay, h, th=0.5, wall="plaster", beef=1.0):
         """Closed wall under a gable end, cut to the roof given by z, ay, h and th, with a king post and two braces."""
         def under(y):
             t = 1 - abs(y) / ay
@@ -223,10 +224,10 @@ class Arch(Kit):
         rise = under(0) - 0.25 - z0
         tie = next(hw - 0.1 * i for i in range(400) if under(hw - 0.1 * i) > z0 + rise * 0.2 + 0.6)
         for s in (-1, 1):
-            self.box((x + s * 0.5, 0, z0 + rise * 0.42), (0.42, 0.8, rise * 0.84), "wood_dark", ch=0)
-            self.box((x + s * 0.5, 0, z0 + rise * 0.2), (0.35, tie * 2, 0.7), "wood_dark", ch=0)
+            self.box((x + s * 0.5, 0, z0 + rise * 0.42), (0.42 + 0.3 * (beef - 1), 0.8 * beef, rise * 0.84), "wood_dark", ch=0)
+            self.box((x + s * 0.5, 0, z0 + rise * 0.2), (0.35 + 0.3 * (beef - 1), tie * 2, 0.7 * beef), "wood_dark", ch=0)
             for q in (-1, 1):
-                self.beam((x + s * 0.5, q * tie * 0.8, z0 + rise * 0.22), (x + s * 0.5, q * 0.2, z0 + rise * 0.62), 0.28, 0.5, "wood_dark", ch=0)
+                self.beam((x + s * 0.5, q * tie * 0.8, z0 + rise * 0.22), (x + s * 0.5, q * 0.2, z0 + rise * 0.62), 0.28 + 0.3 * (beef - 1), 0.5 * beef, "wood_dark", ch=0)
 
     def railing(self, a, b, z, h=3.0, col="red", collide=True, first=0):
         a, b = Vector((*a, z)), Vector((*b, z))
@@ -261,10 +262,14 @@ class Arch(Kit):
             self.sheet(lambda u, v, x0=x0: (x0 + 0.06 + (pw - 0.12) * u, y - 0.12 * math.sin(u * math.pi * 2) * (0.72 + 0.1 * v),
                                             z + 0.1 - drop * (0.72 + 0.12 * v)), 4, 1, 0.18, band, group="Details")
 
-    def banner(self, x, y, z, w, h, col, band="gold"):
+    def banner(self, x, y, z, w, h, col, band="gold", arm=0.0):
+        if arm:  # brackets back to the wall
+            for s in (-1, 1):
+                self.box((x + s * w * 0.4, y + arm / 2, z + 0.05), (0.34, arm + 0.1, 0.34), "wood_dark", ch=0)
         self.box((x, y, z), (w + 0.8, 0.3, 0.3), "wood_dark", ch=0)
         self.sheet(lambda u, v: (x - w / 2 + w * u, y - 0.18 * math.sin(v * 5) * v - 0.05, z - h * v), 3, 7, 0.12, col, group="Details")
-        self.sheet(lambda u, v: (x - w / 2 + w * u, y - 0.18 * math.sin((0.88 + 0.06 * v) * 5) * 0.9 - 0.05, z - h * (0.88 + 0.06 * v)), 3, 1, 0.22, band,
+        e = 0.04 if arm else 0
+        self.sheet(lambda u, v: (x - w / 2 - e + (w + 2 * e) * u, y - 0.18 * math.sin((0.88 + 0.06 * v) * 5) * 0.9 - 0.05, z - h * (0.88 + 0.06 * v)), 3, 1, 0.22, band,
                    group="Details")
 
     def emblem(self, c, r):

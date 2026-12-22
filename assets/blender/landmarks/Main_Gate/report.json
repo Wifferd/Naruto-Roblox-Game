@@ -1,0 +1,222 @@
+{
+ "name": "Main_Gate",
+ "modules": {
+  "Main_Gate": {
+   "open_edges": 0,
+   "degenerate": 0,
+   "floating": 0,
+   "pieces": 1762,
+   "floating_at": [],
+   "tris": {
+    "Main_Gate_Stone": 5008,
+    "Main_Gate_Timber": 17964,
+    "Main_Gate_Plaster": 2796,
+    "Main_Gate_Roof": 6896,
+    "Main_Gate_Trim": 10204,
+    "Main_Gate_Details": 7876,
+    "Main_Gate_Glow": 1400
+   },
+   "size": [
+    143.27,
+    82.09,
+    99.04
+   ],
+   "base_z": -0.2,
+   "centre_xy": [
+    0.0,
+    8.71
+   ],
+   "collision_solids": 96,
+   "about": "Two-storey village gate: round red columns, a bell gable with the village emblem, a lookout gallery and two guard rooms.",
+   "total": 52144,
+   "copies": 1,
+   "angles": [
+    0
+   ],
+   "rooms": [
+    {
+     "name": "West guard room",
+     "x": [
+      -56.2,
+      -42.5
+     ],
+     "y": [
+      -8,
+      8
+     ],
+     "floor": 0.6,
+     "height": 13.2
+    },
+    {
+     "name": "East guard room",
+     "x": [
+      42.5,
+      56.2
+     ],
+     "y": [
+      -8,
+      8
+     ],
+     "floor": 0.6,
+     "height": 13.2
+    }
+   ],
+   "doors": [
+    {
+     "name": "West guard room",
+     "x": -40.4,
+     "y": 0,
+     "axis": "x",
+     "w": 12
+    },
+    {
+     "name": "East guard room",
+     "x": 40.4,
+     "y": 0,
+     "axis": "x",
+     "w": 12
+    }
+   ],
+   "centre": [
+    0.0,
+    8.71,
+    49.32
+   ],
+   "collision_size": [
+    142.05,
+    80.7,
+    95.34
+   ],
+   "collision_centre": [
+    0.0,
+    9.35,
+    47.67
+   ]
+  }
+ },
+ "triangles_placed": 52144,
+ "test": {
+  "blocked": [],
+  "routes": {
+   "road": [
+    "ok, ends at height",
+    0.0
+   ],
+   "road edge": [
+    "ok, ends at height",
+    0.0
+   ],
+   "east guard room": [
+    "ok, ends at height",
+    0.6
+   ],
+   "west guard room": [
+    "ok, ends at height",
+    0.6
+   ],
+   "gallery loop": [
+    "ok, ends at height",
+    59.6
+   ],
+   "gallery into the lookout": [
+    "ok, ends at height",
+    59.6
+   ]
+  },
+  "z_fight": 0,
+  "z_fight_at": [],
+  "roof": {
+   "samples": 2824,
+   "over_4_studs_off": 70,
+   "off_at": [
+    [
+     -70,
+     -26,
+     54.6,
+     50.3
+    ],
+    [
+     -56,
+     -24,
+     52.6,
+     74.2
+    ],
+    [
+     -38,
+     -24,
+     52.4,
+     74.2
+    ],
+    [
+     -21,
+     32,
+     54.1,
+     null
+    ],
+    [
+     -15,
+     32,
+     56.4,
+     null
+    ],
+    [
+     -9,
+     -24,
+     60.1,
+     74.2
+    ],
+    [
+     -5,
+     32,
+     63.5,
+     null
+    ],
+    [
+     1,
+     -24,
+     65.4,
+     74.2
+    ],
+    [
+     5,
+     32,
+     63.5,
+     null
+    ],
+    [
+     11,
+     -24,
+     58.5,
+     74.2
+    ],
+    [
+     15,
+     32,
+     56.4,
+     null
+    ],
+    [
+     21,
+     32,
+     54.1,
+     null
+    ],
+    [
+     42,
+     -24,
+     52.5,
+     74.2
+    ],
+    [
+     60,
+     -25,
+     79.4,
+     50.9
+    ]
+   ],
+   "median_gap": 0.42,
+   "p95_gap": 2.4,
+   "steepest_walkable": 55
+  }
+ }
+}

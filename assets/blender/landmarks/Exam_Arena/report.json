@@ -1,0 +1,323 @@
+{
+ "name": "Exam_Arena",
+ "modules": {
+  "Arena_Gatehouse": {
+   "open_edges": 0,
+   "degenerate": 0,
+   "floating": 0,
+   "pieces": 826,
+   "floating_at": [],
+   "tris": {
+    "Arena_Gatehouse_Stone": 2736,
+    "Arena_Gatehouse_Timber": 6580,
+    "Arena_Gatehouse_Plaster": 1288,
+    "Arena_Gatehouse_Roof": 5172,
+    "Arena_Gatehouse_Trim": 5200,
+    "Arena_Gatehouse_Details": 2708,
+    "Arena_Gatehouse_Glow": 1024
+   },
+   "size": [
+    84.63,
+    81.53,
+    69.0
+   ],
+   "base_z": 0.0,
+   "centre_xy": [
+    0.0,
+    -138.86
+   ],
+   "collision_solids": 121,
+   "about": "30-degree entrance: a tiled gatehouse with a bell-gable porch, the tunnel to the ring, stairs to the stands and a judges' box.",
+   "total": 24708,
+   "copies": 2,
+   "angles": [
+    0,
+    180
+   ],
+   "rooms": [],
+   "doors": [],
+   "centre": [
+    0.0,
+    -138.86,
+    34.5
+   ],
+   "collision_size": [
+    84.87,
+    79.98,
+    66.28
+   ],
+   "collision_centre": [
+    0.0,
+    -138.51,
+    33.14
+   ]
+  },
+  "Arena_Bay": {
+   "open_edges": 0,
+   "degenerate": 0,
+   "floating": 0,
+   "pieces": 174,
+   "floating_at": [],
+   "tris": {
+    "Arena_Bay_Stone": 1000,
+    "Arena_Bay_Timber": 1260,
+    "Arena_Bay_Plaster": 72,
+    "Arena_Bay_Roof": 868,
+    "Arena_Bay_Trim": 568,
+    "Arena_Bay_Details": 152,
+    "Arena_Bay_Glow": 172
+   },
+   "size": [
+    46.04,
+    63.38,
+    49.4
+   ],
+   "base_z": 0.0,
+   "centre_xy": [
+    -1.68,
+    -132.42
+   ],
+   "collision_solids": 34,
+   "about": "One 15-degree bay: battered stone wall with a buttress, slatted windows, a covered gallery and four seat rows with a stair.",
+   "total": 4092,
+   "copies": 20,
+   "angles": [
+    22.5,
+    37.5,
+    52.5,
+    67.5,
+    82.5,
+    97.5,
+    112.5,
+    127.5,
+    142.5,
+    157.5,
+    202.5,
+    217.5,
+    232.5,
+    247.5,
+    262.5,
+    277.5,
+    292.5,
+    307.5,
+    322.5,
+    337.5
+   ],
+   "rooms": [],
+   "doors": [],
+   "centre": [
+    -1.68,
+    -132.42,
+    24.7
+   ],
+   "collision_size": [
+    45.38,
+    62.84,
+    48.25
+   ],
+   "collision_centre": [
+    -1.29,
+    -132.55,
+    24.12
+   ]
+  },
+  "Arena_Mast": {
+   "open_edges": 0,
+   "degenerate": 0,
+   "floating": 0,
+   "pieces": 28,
+   "floating_at": [],
+   "tris": {
+    "Arena_Mast_Stone": 44,
+    "Arena_Mast_Timber": 112,
+    "Arena_Mast_Trim": 152,
+    "Arena_Mast_Details": 1522
+   },
+   "size": [
+    14.75,
+    6.4,
+    47.1
+   ],
+   "base_z": 47.3,
+   "centre_xy": [
+    1.83,
+    -148.0
+   ],
+   "collision_solids": 2,
+   "about": "Tall banner mast that stands on the ring roof. Four of them mark the diagonals and carry the lantern lines.",
+   "total": 1830,
+   "copies": 4,
+   "angles": [
+    45,
+    135,
+    225,
+    315
+   ],
+   "rooms": [],
+   "doors": [],
+   "centre": [
+    1.83,
+    -148.0,
+    70.85
+   ],
+   "collision_size": [
+    4.2,
+    5.4,
+    40.0
+   ],
+   "collision_centre": [
+    0.0,
+    -148.0,
+    68.0
+   ]
+  }
+ },
+ "triangles_placed": 138576,
+ "test": {
+  "blocked": [],
+  "routes": {
+   "front to ring": [
+    "ok, ends at height",
+    0.0
+   ],
+   "back to ring": [
+    "ok, ends at height",
+    0.0
+   ],
+   "ring to top row": [
+    "ok, ends at height",
+    26.0
+   ],
+   "gallery, both halves": [
+    "ok, ends at height",
+    26.0
+   ],
+   "gallery through the hall to the judges' box": [
+    "ok, ends at height",
+    26.0
+   ]
+  },
+  "floor_kept_clear": true,
+  "ring_closes": true,
+  "on_covered_seams": 90,
+  "z_fight": 0,
+  "z_fight_at": [],
+  "roof": {
+   "samples": 1825,
+   "over_4_studs_off": 18,
+   "off_at": [
+    [
+     -33,
+     -174,
+     52.0,
+     null
+    ],
+    [
+     -33,
+     -168,
+     51.0,
+     null
+    ],
+    [
+     -33,
+     -157,
+     49.7,
+     41.6
+    ],
+    [
+     -33,
+     -153,
+     49.8,
+     42.9
+    ],
+    [
+     -33,
+     -150,
+     49.8,
+     44.6
+    ],
+    [
+     -33,
+     -139,
+     49.6,
+     44.8
+    ],
+    [
+     -33,
+     -135,
+     50.1,
+     42.9
+    ],
+    [
+     -33,
+     -132,
+     50.4,
+     41.7
+    ],
+    [
+     -33,
+     -129,
+     50.3,
+     40.4
+    ],
+    [
+     -33,
+     -122,
+     52.9,
+     12.6
+    ],
+    [
+     -23,
+     -148,
+     67.7,
+     54.4
+    ],
+    [
+     -6,
+     -122,
+     49.8,
+     43.0
+    ],
+    [
+     -2,
+     -122,
+     49.7,
+     44.8
+    ],
+    [
+     16,
+     -122,
+     50.1,
+     39.4
+    ],
+    [
+     20,
+     -122,
+     50.3,
+     14.6
+    ],
+    [
+     34,
+     -174,
+     53.6,
+     null
+    ],
+    [
+     34,
+     -122,
+     52.9,
+     19.3
+    ],
+    [
+     66,
+     -150,
+     40.4,
+     null
+    ]
+   ],
+   "median_gap": 0.28,
+   "p95_gap": 1.31,
+   "steepest_walkable": 51
+  }
+ }
+}

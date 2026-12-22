@@ -10,12 +10,12 @@ Grades: **A** hero quality on record · **B** good, needs polish · **C** below 
 
 | Model | Record | Grade | Main weakness on record | What to do |
 |---|---|---|---|---|
-| Main gate and dressing | 50 + 153 parts | B | Roof is flat wedges with added flares | Curved tile roof and ridge ornaments as meshes |
+| Main gate and dressing | 50 + 153 parts | B | Roof is flat wedges with added flares | Curved tile roof and ridge ornaments as meshes. **Done in Blender, waiting for brief 11** |
 | `Leader_Hall_V3` | about 2,400 parts | A | Heavy for one building | Merge the repeated roof ribs and posts into meshes |
 | Ninja Academy | 83 parts for a 130 × 60 hall | C | Large plain walls, few details | **Remodelled in Blender**, waiting for brief 10 |
 | Library | 29 parts for 65 × 55 | C | Reads as a plain box, shutters only | **Remodelled in Blender**, waiting for brief 10 |
 | Hospital | 74 parts, three storeys | C | Repeated window bands, blank sides | **Remodelled in Blender**, waiting for brief 10 |
-| Exam Arena | 596 + 479 parts | B | Faceted outer wall | Buttresses and roofline ornaments |
+| Exam Arena | 596 + 479 parts | B | Faceted outer wall | Buttresses and roofline ornaments. **Done in Blender, waiting for brief 11** |
 | Leaders' Mountain, Cliff Sanctuary | terrain + parts | A | Front foam dashes sink at the lip (open item) | Brief 03 |
 | Perimeter wall, 12 towers | 560 parts | B | Same bay repeated for about 7,700 studs | Vary towers, add props at the foot |
 

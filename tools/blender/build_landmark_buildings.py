@@ -26,6 +26,7 @@ VERSION = 1
 R = math.radians
 F = 1.8  # ground-floor level
 BUILDINGS = {}
+EXTRA = {"sage": (122, 142, 122), "wood_pale": (208, 172, 124), "plaster_shade": (216, 200, 172), "leaf_gold": (190, 152, 62)}
 
 
 def building(fn):
@@ -393,6 +394,32 @@ def hull_tree(k):
     return BVHTree.FromPolygons(v, f)
 
 
+def roof_match(k, see, hit, zmin):
+    """Compare roof collision with the visible roof, straight down on a grid."""
+    # drop test: from above, visible surface against collision surface
+    pts = [p for t in k.hulls for p in t]
+    x0, x1 = min(p.x for p in pts), max(p.x for p in pts)
+    y0, y1 = min(p.y for p in pts), max(p.y for p in pts)
+    gaps, miss, n, steep, off = [], 0, 0, 0.0, []
+    for i in range(70):
+        for j in range(60):
+            p = Vector((x0 + (x1 - x0) * (i + 0.5) / 70, y0 + (y1 - y0) * (j + 0.5) / 60, 200))
+            a, b = see.ray_cast(p, Vector((0, 0, -1))), hit.ray_cast(p, Vector((0, 0, -1)))
+            if a[0] is None or a[0].z < zmin:
+                continue
+            n += 1
+            if b[0] is None or abs(b[0].z - a[0].z) > 4:
+                miss += 1
+                off.append([round(p.x), round(p.y), round(a[0].z, 1), None if b[0] is None else round(b[0].z, 1)])
+            else:
+                gaps.append(abs(a[0].z - b[0].z))
+                if b[1].z > 0.1:
+                    steep = max(steep, math.degrees(math.acos(min(1, b[1].z))))
+    gaps.sort()
+    return dict(samples=n, over_4_studs_off=miss, off_at=off[::max(1, len(off) // 14)], median_gap=round(gaps[len(gaps) // 2], 2), p95_gap=round(gaps[int(len(gaps) * 0.95)], 2),
+                       steepest_walkable=round(steep))
+
+
 def test(k, objs):
     """Walk rays through every doorway, look for clutter in the rooms, and compare roof collision with the visible roof."""
     see, hit = tree_of(objs), hull_tree(k)
@@ -419,28 +446,7 @@ def test(k, objs):
                     where.append((r["name"], round(p.x), round(p.y), None if h[0] is None else round(h[3], 1)))
     out["room_clutter"], out["clutter_at"] = clutter, where[:4]
     out["z_fight"], out["z_fight_at"] = z_fight(objs, 0.31)
-    # drop test: from above, visible surface against collision surface
-    pts = [p for t in k.hulls for p in t]
-    x0, x1 = min(p.x for p in pts), max(p.x for p in pts)
-    y0, y1 = min(p.y for p in pts), max(p.y for p in pts)
-    gaps, miss, n, steep, off = [], 0, 0, 0.0, []
-    for i in range(70):
-        for j in range(60):
-            p = Vector((x0 + (x1 - x0) * (i + 0.5) / 70, y0 + (y1 - y0) * (j + 0.5) / 60, 100))
-            a, b = see.ray_cast(p, Vector((0, 0, -1))), hit.ray_cast(p, Vector((0, 0, -1)))
-            if a[0] is None or a[0].z < F + 12:
-                continue
-            n += 1
-            if b[0] is None or abs(b[0].z - a[0].z) > 4:
-                miss += 1
-                off.append([round(p.x), round(p.y), round(a[0].z, 1), None if b[0] is None else round(b[0].z, 1)])
-            else:
-                gaps.append(abs(a[0].z - b[0].z))
-                if b[1].z > 0.1:
-                    steep = max(steep, math.degrees(math.acos(min(1, b[1].z))))
-    gaps.sort()
-    out["roof"] = dict(samples=n, over_4_studs_off=miss, off_at=off[::max(1, len(off) // 14)], median_gap=round(gaps[len(gaps) // 2], 2), p95_gap=round(gaps[int(len(gaps) * 0.95)], 2),
-                       steepest_walkable=round(steep))
+    out["roof"] = roof_match(k, see, hit, F + 12)
     return out
 
 
@@ -500,7 +506,7 @@ def main():
         os.makedirs(folder, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
     kit.clear()
-    extend_palette({"sage": (122, 142, 122), "wood_pale": (208, 172, 124), "plaster_shade": (216, 200, 172), "leaf_gold": (190, 152, 62)}, 6, 4)
+    extend_palette(EXTRA, 6, 4)
     atlas = make_atlas(os.path.join(OUT, "NLO_Buildings_Palette.png"))
     for name in argv or list(BUILDINGS):
         kit.clear()

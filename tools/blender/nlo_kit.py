@@ -289,7 +289,7 @@ class Kit:
 
     # --- roof system ------------------------------------------------------
     def roof(self, z, ax, ay, tx, h, lift, col="terracotta", th=0.35, rib=1.1, rr=0.2, gable=False, trim="ink",
-             nt=3, ns=6, ornament=1.0, ridge=True, ty=0.0, rafters=0.0, soffit=None, collide=False):
+             nt=3, ns=6, ornament=1.0, ridge=True, ty=0.0, rafters=0.0, soffit=None, collide=False, rafter=(0.4, 0.45)):
         """Tiled roof with a concave sweep and lifted corners. The ridge runs along X, 2*tx long.
 
         With ty > 0 the slopes stop at a tx x ty rectangle: a skirt roof, or the lower half of a hip-and-gable roof.
@@ -338,7 +338,7 @@ class Kit:
                     if end < 0.14 or abs(x) > 0.86 * wide:
                         continue
                     q = [point(side, x / (wide + (top_w - wide) * t), t) + Vector((0, 0, -th - 0.2)) for t in (0.05, end)]
-                    self.beam(q[0], q[1], 0.4, 0.45, "wood_dark", ch=0)
+                    self.beam(q[0], q[1], *rafter, "wood_dark", ch=0)
             # round cover tiles, clipped where the hip cuts them off
             width, top = (ax, tx) if side in "NS" else (ay, ty)
             count = max(2, round(2 * width / rib))
@@ -428,7 +428,8 @@ class Kit:
                 n, pt = n + 1, loc + d * 1e-4
             return n % 2 == 1
 
-        todo = [i for i, z in enumerate(low) if z < 0.06]
+        ground = max(0.0, min(low))  # a module made to stand on another one starts at its own foot
+        todo = [i for i, z in enumerate(low) if z < ground + 0.06]
         seen = set(todo)
         while todo:
             i = todo.pop()
