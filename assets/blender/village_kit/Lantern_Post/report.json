@@ -9,15 +9,17 @@
   "Lantern_Post_Glow": 122
  },
  "size": [
-  5.41,
+  5.48,
   3.76,
   12.61
  ],
  "base_z": 0.0,
  "centre_xy": [
-  0.67,
+  0.64,
   0.0
  ],
+ "z_fight": 0,
+ "z_fight_at": [],
  "name": "Lantern_Post",
  "budget": 1500,
  "about": "Street post with a curved arm, small tiled cap and one hanging paper lantern.",

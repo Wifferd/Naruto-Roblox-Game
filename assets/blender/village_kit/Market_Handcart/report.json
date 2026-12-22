@@ -17,6 +17,8 @@
   0.0,
   -1.68
  ],
+ "z_fight": 0,
+ "z_fight_at": [],
  "name": "Market_Handcart",
  "budget": 4000,
  "about": "Two-wheeled handcart loaded with rice sacks, a barrel and a crate.",

@@ -17,6 +17,8 @@
   0.0,
   0.0
  ],
+ "z_fight": 0,
+ "z_fight_at": [],
  "name": "Training_Dummy",
  "budget": 2500,
  "about": "Straw striking dummy with rope binding, padded arms and a plain painted target disc.",

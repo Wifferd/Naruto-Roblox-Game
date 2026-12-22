@@ -1,0 +1,200 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 1686,
+ "floating_at": [],
+ "tris": {
+  "Ninja_Academy_Stone": 4172,
+  "Ninja_Academy_Timber": 13420,
+  "Ninja_Academy_Plaster": 2892,
+  "Ninja_Academy_Roof": 9920,
+  "Ninja_Academy_Trim": 5628,
+  "Ninja_Academy_Details": 2570,
+  "Ninja_Academy_Glow": 880
+ },
+ "size": [
+  135.48,
+  71.66,
+  60.54
+ ],
+ "base_z": -0.238,
+ "centre_xy": [
+  0.51,
+  0.33
+ ],
+ "test": {
+  "doors": 3,
+  "door_blocks": [],
+  "room_clutter": 0,
+  "clutter_at": [],
+  "z_fight": 0,
+  "z_fight_at": [],
+  "roof": {
+   "samples": 3421,
+   "over_4_studs_off": 65,
+   "off_at": [
+    [
+     -66,
+     -20,
+     18.7,
+     null
+    ],
+    [
+     -66,
+     0,
+     17.6,
+     null
+    ],
+    [
+     -66,
+     24,
+     17.9,
+     null
+    ],
+    [
+     -61,
+     33,
+     18.4,
+     31.6
+    ],
+    [
+     -49,
+     33,
+     18.1,
+     31.6
+    ],
+    [
+     -36,
+     33,
+     18.0,
+     31.6
+    ],
+    [
+     -28,
+     33,
+     17.9,
+     31.6
+    ],
+    [
+     -18,
+     17,
+     38.1,
+     52.0
+    ],
+    [
+     -15,
+     17,
+     37.6,
+     52.0
+    ],
+    [
+     -9,
+     33,
+     17.9,
+     31.6
+    ],
+    [
+     -5,
+     4,
+     40.9,
+     52.0
+    ],
+    [
+     -5,
+     10,
+     42.4,
+     52.0
+    ],
+    [
+     -3,
+     33,
+     17.9,
+     31.6
+    ],
+    [
+     9,
+     33,
+     18.0,
+     31.6
+    ],
+    [
+     20,
+     33,
+     18.2,
+     31.6
+    ],
+    [
+     30,
+     33,
+     19.7,
+     31.6
+    ],
+    [
+     47,
+     34,
+     30.7,
+     null
+    ]
+   ],
+   "median_gap": 0.26,
+   "p95_gap": 1.05,
+   "steepest_walkable": 38
+  }
+ },
+ "collision_solids": 84,
+ "name": "Ninja_Academy",
+ "about": "School hall with a bell turret, a deep porch on the courtyard and a separate dojo wing. Reads as a school from the avenue.",
+ "total": 39482,
+ "rooms": [
+  {
+   "name": "Classroom hall",
+   "x": [
+    -59.0,
+    31.0
+   ],
+   "y": [
+    -12.0,
+    28.0
+   ],
+   "floor": 1.8,
+   "height": 14.4
+  },
+  {
+   "name": "Dojo",
+   "x": [
+    33.0,
+    61
+   ],
+   "y": [
+    -19,
+    27
+   ],
+   "floor": 1.8,
+   "height": 14.4
+  }
+ ],
+ "doors_at": [
+  {
+   "name": "Main entrance",
+   "x": -14.0,
+   "y": -13.0,
+   "axis": "y",
+   "w": 14.0
+  },
+  {
+   "name": "Hall to dojo",
+   "x": 32.0,
+   "y": 8,
+   "axis": "x",
+   "w": 14.0
+  },
+  {
+   "name": "Dojo entrance",
+   "x": 47,
+   "y": -20,
+   "axis": "y",
+   "w": 14.0
+  }
+ ]
+}

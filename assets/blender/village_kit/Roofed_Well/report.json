@@ -17,6 +17,8 @@
   0.23,
   0.0
  ],
+ "z_fight": 0,
+ "z_fight_at": [],
  "name": "Roofed_Well",
  "budget": 5000,
  "about": "Stone well with a tiled gable roof, pulley and bucket. A small centre for each residential lawn.",

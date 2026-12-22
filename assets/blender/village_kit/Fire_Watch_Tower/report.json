@@ -9,15 +9,17 @@
   "Fire_Watch_Tower_Glow": 108
  },
  "size": [
-  19.56,
+  19.7,
   19.84,
-  48.18
+  47.88
  ],
  "base_z": -0.006,
  "centre_xy": [
   0.0,
   0.0
  ],
+ "z_fight": 0,
+ "z_fight_at": [],
  "name": "Fire_Watch_Tower",
  "budget": 5000,
  "about": "Tall timber lookout with a bronze bell. A skyline marker and a jump target for the open lawns.",

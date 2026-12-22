@@ -17,6 +17,8 @@
   -0.04,
   0.38
  ],
+ "z_fight": 0,
+ "z_fight_at": [],
  "name": "Wayside_Shrine",
  "budget": 4500,
  "about": "Little raised shrine with a rope, paper streamers and an offering box. Marks lanes and forest paths.",

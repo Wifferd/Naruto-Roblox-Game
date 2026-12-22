@@ -1,0 +1,181 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 923,
+ "floating_at": [],
+ "tris": {
+  "Library_Stone": 3240,
+  "Library_Timber": 4704,
+  "Library_Plaster": 6252,
+  "Library_Roof": 5016,
+  "Library_Trim": 4600,
+  "Library_Details": 1288,
+  "Library_Glow": 600
+ },
+ "size": [
+  65.44,
+  63.81,
+  50.96
+ ],
+ "base_z": -0.234,
+ "centre_xy": [
+  0.38,
+  -1.59
+ ],
+ "test": {
+  "doors": 2,
+  "door_blocks": [],
+  "room_clutter": 0,
+  "clutter_at": [],
+  "z_fight": 0,
+  "z_fight_at": [],
+  "roof": {
+   "samples": 3375,
+   "over_4_studs_off": 59,
+   "off_at": [
+    [
+     -22,
+     -30,
+     18.0,
+     null
+    ],
+    [
+     -22,
+     -26,
+     19.9,
+     null
+    ],
+    [
+     -21,
+     -31,
+     18.0,
+     null
+    ],
+    [
+     -14,
+     -7,
+     46.8,
+     38.3
+    ],
+    [
+     -11,
+     -7,
+     48.5,
+     40.9
+    ],
+    [
+     -9,
+     16,
+     50.6,
+     42.1
+    ],
+    [
+     -5,
+     -7,
+     47.4,
+     39.5
+    ],
+    [
+     -2,
+     -7,
+     46.6,
+     36.9
+    ],
+    [
+     13,
+     -13,
+     18.7,
+     29.6
+    ],
+    [
+     13,
+     -6,
+     18.2,
+     29.6
+    ],
+    [
+     13,
+     -1,
+     17.8,
+     29.6
+    ],
+    [
+     13,
+     5,
+     18.0,
+     29.6
+    ],
+    [
+     13,
+     12,
+     17.8,
+     29.6
+    ],
+    [
+     13,
+     19,
+     18.1,
+     29.6
+    ],
+    [
+     13,
+     25,
+     15.8,
+     29.6
+    ]
+   ],
+   "median_gap": 0.3,
+   "p95_gap": 1.1,
+   "steepest_walkable": 47
+  }
+ },
+ "collision_solids": 48,
+ "name": "Library",
+ "about": "Fireproof scroll storehouse: thick white walls on a tile-lattice base, a lit roof lantern, and a low reading room beside it.",
+ "total": 25700,
+ "rooms": [
+  {
+   "name": "Scroll store",
+   "x": [
+    -25.0,
+    7.0
+   ],
+   "y": [
+    -15.0,
+    23.0
+   ],
+   "floor": 1.8,
+   "height": 14.4
+  },
+  {
+   "name": "Reading room",
+   "x": [
+    9.0,
+    28
+   ],
+   "y": [
+    -10,
+    20
+   ],
+   "floor": 1.8,
+   "height": 12.3
+  }
+ ],
+ "doors_at": [
+  {
+   "name": "Main entrance",
+   "x": -9.0,
+   "y": -16.0,
+   "axis": "y",
+   "w": 14.0
+  },
+  {
+   "name": "Store to reading room",
+   "x": 8.0,
+   "y": 4.5,
+   "axis": "x",
+   "w": 13
+  }
+ ]
+}

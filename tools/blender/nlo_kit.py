@@ -23,6 +23,18 @@ PALETTE = {
 NAMES = list(PALETTE)
 COLS, ROWS, ATLAS = 5, 4, 512
 
+# mesh part each colour belongs to when an asset is split by material (buildings)
+PARTS = {"plaster": "Plaster", "plaster_shade": "Plaster", "stone": "Stone", "stone_dark": "Stone", "terracotta": "Roof",
+         "slate_tile": "Roof", "sage": "Roof", "ink": "Trim", "red": "Trim", "wood": "Timber", "wood_dark": "Timber",
+         "wood_light": "Timber", "wood_pale": "Timber"}
+
+
+def extend_palette(extra, cols, rows):
+    """Use a bigger palette sheet. Call before make_atlas; the village kit keeps its own 5 x 4 sheet."""
+    global NAMES, COLS, ROWS
+    PALETTE.update(extra)
+    NAMES, COLS, ROWS = list(PALETTE), cols, rows
+
 
 def make_atlas(path):
     """Paint the palette: each cell runs dark (bottom) to light (top) in four soft steps."""
@@ -62,6 +74,7 @@ def swatch_uv(name, tone):
 class Kit:
     def __init__(self, name, seed=1):
         self.name, self.pieces, self.stack = name, [], [Matrix.Identity(4)]
+        self.hulls = []  # convex collision solids, as lists of world points
         self.rng = random.Random(seed)
 
     # --- transforms -------------------------------------------------------
@@ -75,7 +88,7 @@ class Kit:
         self.stack.pop()
 
     # --- piece ------------------------------------------------------------
-    def add(self, verts, faces, col, light=None, glow=False, tone=0.0, jitter=0.05, may_float=False):
+    def add(self, verts, faces, col, light=None, glow=False, tone=0.0, jitter=0.05, may_float=False, group=None, ao=1.0):
         """Add one closed piece. `light` is a per-face tone lift, `col` a name or f(centre, normal)."""
         bm = bmesh.new()
         layer = bm.faces.layers.float.new("light")
@@ -96,8 +109,17 @@ class Kit:
         if bm.calc_volume(signed=True) < 0:
             bmesh.ops.reverse_faces(bm, faces=bm.faces)
         bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
-        self.pieces.append(dict(bm=bm, col=col, glow=glow, may_float=may_float,
+        self.pieces.append(dict(bm=bm, col=col, glow=glow, may_float=may_float, group=group, ao=ao,
                                 tone=tone + self.rng.uniform(-jitter, jitter)))
+
+    def solid(self, pts):
+        """Add a convex collision solid from its corner points."""
+        self.hulls.append([self.stack[-1] @ Vector(p) for p in pts])
+
+    def solid_box(self, c, s, rot=(0, 0, 0)):
+        self.push(c, rot)
+        self.solid([(x * s[0] / 2, y * s[1] / 2, z * s[2] / 2) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)])
+        self.pop()
 
     # --- primitives -------------------------------------------------------
     def box(self, c, s, col, rot=(0, 0, 0), ch=0.08, taper=(1, 1), **kw):
@@ -267,17 +289,20 @@ class Kit:
 
     # --- roof system ------------------------------------------------------
     def roof(self, z, ax, ay, tx, h, lift, col="terracotta", th=0.35, rib=1.1, rr=0.2, gable=False, trim="ink",
-             nt=3, ns=6, ornament=1.0, ridge=True):
-        """Tiled roof with a concave sweep and lifted corners. The ridge runs along X, 2*tx long."""
+             nt=3, ns=6, ornament=1.0, ridge=True, ty=0.0, rafters=0.0, soffit=None, collide=False):
+        """Tiled roof with a concave sweep and lifted corners. The ridge runs along X, 2*tx long.
+
+        With ty > 0 the slopes stop at a tx x ty rectangle: a skirt roof, or the lower half of a hip-and-gable roof.
+        """
         def curve(t):
             return 0.55 * t + 0.45 * t * t
 
         def point(side, s, t):
             if side in "NS":
-                w, d = ax + (tx - ax) * t, ay * (1 - t)
+                w, d = ax + (tx - ax) * t, ay + (ty - ay) * t
                 x, y = s * w, d * (-1 if side == "S" else 1)
             else:
-                w, d = ay * (1 - t), ax + (tx - ax) * t
+                w, d = ay + (ty - ay) * t, ax + (tx - ax) * t
                 x, y = d * (-1 if side == "W" else 1), s * w
             return Vector((x, y, z + h * curve(t) + lift * abs(s) ** 3 * (1 - t) ** 2))
 
@@ -297,9 +322,25 @@ class Kit:
             rim += [nt * w + i for i in range(ns - 1, -1, -1)] + [j * w for j in range(nt - 1, 0, -1)]
             for a, b in zip(rim, rim[1:] + rim[:1]):
                 faces.append([a, half + a, half + b, b])
-            self.add(verts, faces, col, tone=-0.12, jitter=0.0)
+            paint = (lambda p, n: soffit if n.z < -0.4 else col) if soffit else col
+            self.add(verts, faces, paint, tone=-0.12, jitter=0.0, group="Roof", ao=0.6 if collide else 1.0)
+            if collide:
+                for t0, t1 in ((0.0, 0.5), (0.5, 1.0)):
+                    c = [point(side, q, t) - Vector((0, 0, lift * abs(q) ** 3 * (1 - t) ** 2)) for t in (t0 or -0.03, t1) for q in (-1.02, 1.02)]
+                    self.solid([v + Vector((0, 0, off)) for v in c for off in (rr * 0.5, -0.7)])
+            if rafters:
+                wide = ax if side in "NS" else ay
+                m = max(2, round(2 * wide / rafters))
+                for c in range(m):
+                    x = -wide + (c + 0.5) * 2 * wide / m
+                    top_w = tx if side in "NS" else ty
+                    end = 0.5 if abs(x) <= top_w else min(0.5, 0.9 * (wide - abs(x)) / max(1e-3, wide - top_w))
+                    if end < 0.14 or abs(x) > 0.86 * wide:
+                        continue
+                    q = [point(side, x / (wide + (top_w - wide) * t), t) + Vector((0, 0, -th - 0.2)) for t in (0.05, end)]
+                    self.beam(q[0], q[1], 0.4, 0.45, "wood_dark", ch=0)
             # round cover tiles, clipped where the hip cuts them off
-            width, top = (ax, tx) if side in "NS" else (ay, 0.0)
+            width, top = (ax, tx) if side in "NS" else (ay, ty)
             count = max(2, round(2 * width / rib))
             for c in range(count):
                 x = -width + (c + 0.5) * 2 * width / count
@@ -316,13 +357,17 @@ class Kit:
                 sec = [(rr, -rr * 0.4), (rr * 0.55, rr * 0.85), (-rr * 0.55, rr * 0.85), (-rr, -rr * 0.4)]
                 self.sweep(path, sec, col, light=[0.02, 0.16, 0.02, -0.1], tone=0.04, jitter=0.05)
             # dark fascia under the eave
-            path = [point(side, i / ns * 2 - 1, 0.03) + Vector((0, 0, -th - 0.12)) for i in range(ns + 1)]
-            f = 0.16
+            run = (ay - ty) if side in "NS" else (ax - tx)
+            f, inset = 0.16, 0.03 * run
+            if abs(inset - f) < 0.05:  # never flush with the roof edge, or the two faces flicker
+                inset = f - 0.05 if inset < f else f + 0.05
+            path = [point(side, i / ns * 2 - 1, inset / run) + Vector((0, 0, -th - 0.12)) for i in range(ns + 1)]
             self.sweep(path, [(-f, -f), (f, -f), (f, f), (-f, f)], trim, light=[0, 0, 0, 0.1])
         # hip or gable edge ridges, ending in an upward tip
         for sx in (-1, 1):
             for side in "NS":
-                path = [point(side, sx, 1 - j / 4) + Vector((0, 0, 0.1)) for j in range(5)]
+                nudge = 0.07 * sx if side == "S" else 0  # the two slopes meet at the ridge; keep their faces apart
+                path = [point(side, sx, 1 - j / 4) + Vector((nudge, 0, 0.1)) for j in range(5)]
                 d = (path[-1] - path[-2]).normalized()
                 tip = 0.75 * ornament
                 path += [path[-1] + d * tip * 0.6 + Vector((0, 0, tip * 0.25)),
@@ -352,27 +397,36 @@ class Kit:
         q = 0.2 * s
         self.sweep(path, [(-q * 1.6, -q), (q * 1.6, -q), (q * 1.6, q), (-q * 1.6, q)], col, scale=sc, up=(0, 1, 0.01),
                    light=[0.16, 0, 0.16, 0.05])
-        self.box((c[0], c[1], c[2] + s * 0.18), (s * 0.7, s * 0.95, s * 0.75), col)
+        self.box((c[0], c[1], c[2] + s * 0.18), (s * 0.58, s * 0.92, s * 0.75), col)
         self.lathe([(0, -s * 0.36), (s * 0.2, -s * 0.3), (s * 0.28, 0), (s * 0.2, s * 0.3), (0, s * 0.36)], 8, "gold",
                    c=(c[0] + sx * s * 0.2, c[1], c[2] + s * 0.92), rot=(90, 0, 0))
 
     # --- finish -----------------------------------------------------------
     def check(self):
         """Piece-level checks: closed surfaces, and every piece connected to the ground through its neighbours."""
+        # neighbours are found by bounding box first, so whole buildings stay quick
         open_edges = sum(1 for p in self.pieces for e in p["bm"].edges if not e.is_manifold)
         tiny = sum(1 for p in self.pieces for f in p["bm"].faces if f.calc_area() < 1e-6)
-        trees, low = [], []
+        trees, low, boxes = [], [], []
         for p in self.pieces:
             bm = p["bm"].copy()
             for v in bm.verts:
                 v.co += v.normal * 0.02
             trees.append((BVHTree.FromBMesh(bm), [v.co.copy() for v in bm.verts]))
             low.append(min(v.co.z for v in bm.verts))
+            boxes.append([f(v.co[a] for v in bm.verts) for f in (min, max) for a in range(3)])
             bm.free()
 
         def inside(tree, pt):
-            loc, nor, _, _ = tree.find_nearest(pt)
-            return loc is not None and (pt - loc).dot(nor) < 0
+            # count crossings: the nearest face alone gives wrong answers beside sharp edges
+            d, n = Vector((0.137, 0.271, 0.953)).normalized(), 0
+            pt = pt.copy()
+            while n < 40:
+                loc, _, _, _ = tree.ray_cast(pt, d)
+                if loc is None:
+                    break
+                n, pt = n + 1, loc + d * 1e-4
+            return n % 2 == 1
 
         todo = [i for i, z in enumerate(low) if z < 0.06]
         seen = set(todo)
@@ -381,15 +435,18 @@ class Kit:
             for j in range(len(trees)):
                 if j in seen:
                     continue
+                a, b = boxes[i], boxes[j]
+                if a[0] > b[3] or b[0] > a[3] or a[1] > b[4] or b[1] > a[4] or a[2] > b[5] or b[2] > a[5]:
+                    continue
                 if (trees[i][0].overlap(trees[j][0]) or inside(trees[i][0], trees[j][1][0])
                         or inside(trees[j][0], trees[i][1][0])):
                     seen.add(j)
                     todo.append(j)
         floating = [i for i in range(len(trees)) if i not in seen and not self.pieces[i]["may_float"]]
         return dict(open_edges=open_edges, degenerate=tiny, floating=len(floating), pieces=len(self.pieces),
-                    floating_at=[[round(c, 1) for c in trees[i][1][0]] for i in floating[:6]])
+                    floating_at=[[str(self.pieces[i]["col"])[:9]] + [round(c, 1) for c in trees[i][1][0]] for i in floating[:8]])
 
-    def finish(self, atlas, ao_dist=None):
+    def finish(self, atlas, ao_dist=None, split=False):
         report = self.check()
         pts = [v.co for p in self.pieces for v in p["bm"].verts]
         lo = Vector([min(p[i] for p in pts) for i in range(3)])
@@ -423,10 +480,19 @@ class Kit:
             return free / len(dirs)
 
         out = []
-        for glow in (False, True):
+        def part(p):
+            if p["glow"]:
+                return "Glow"
+            if not split:
+                return "Body"
+            return p["group"] or PARTS.get(p["col"] if isinstance(p["col"], str) else "stone", "Details")
+
+        order = ["Body", "Stone", "Timber", "Plaster", "Roof", "Trim", "Details", "Glow"]
+        for key in order:
+            glow = key == "Glow"
             verts, faces, uvs = [], [], []
             for p in self.pieces:
-                if p["glow"] != glow:
+                if part(p) != key:
                     continue
                 bm, base = p["bm"], len(verts)
                 layer = bm.faces.layers.float["light"]
@@ -437,7 +503,7 @@ class Kit:
                     faces.append([base + v.index for v in f.verts])
                     for v in f.verts:
                         q = v.co.lerp(c, 0.12)
-                        k = 0.75 if glow else 1.0
+                        k = 0.75 if glow else p["ao"]
                         hgt = (v.co.z - lo.z) / max(0.1, size.z) - 0.5
                         tone = 0.6 + p["tone"] + f[layer] + 0.12 * n.z + 0.1 * hgt
                         tone -= 0.18 if glow else 0.0
@@ -445,7 +511,7 @@ class Kit:
                         uvs.append(swatch_uv(name, tone))
             if not faces:
                 continue
-            mesh = bpy.data.meshes.new(f"{self.name}_{'Glow' if glow else 'Body'}")
+            mesh = bpy.data.meshes.new(f"{self.name}_{key}")
             mesh.from_pydata(verts, [], faces)
             layer = mesh.uv_layers.new(name="UVMap")
             for i, uv in enumerate(uvs):
@@ -461,6 +527,71 @@ class Kit:
         report["base_z"] = round(lo.z, 3)
         report["centre_xy"] = [round((lo.x + hi.x) / 2, 2), round((lo.y + hi.y) / 2, 2)]
         return out, report
+
+
+def tree_of(objs):
+    v, f = [], []
+    for o in objs:
+        b = len(v)
+        v += [p.co.copy() for p in o.data.vertices]
+        f += [[b + i for i in p.vertices] for p in o.data.polygons]
+    return BVHTree.FromPolygons(v, f)
+
+
+def z_fight(objs, step, every=False):
+    """Count spots where a second face lies on a visible one, facing the same way: those flicker in a game engine."""
+    see, corners, polys = tree_of(objs), [], []
+    for o in objs:
+        polys += [[len(corners) + i for i in p.vertices] for p in o.data.polygons]
+        corners += [v.co for v in o.data.vertices]
+    lo = [min(p.co[a] for o in objs for p in o.data.vertices) for a in range(3)]
+    hi = [max(p.co[a] for o in objs for p in o.data.vertices) for a in range(3)]
+    at = []
+    for axis, sign in ((2, -1), (1, 1), (1, -1), (0, 1), (0, -1)):
+        a, b = [q for q in range(3) if q != axis]
+        v = Vector((0, 0, 0))
+        v[axis] = sign
+        for i in range(int((hi[a] - lo[a]) / step)):
+            for j in range(int((hi[b] - lo[b]) / step)):
+                p = Vector((0, 0, 0))
+                p[a], p[b] = lo[a] + step * (i + 0.47), lo[b] + step * (j + 0.53)
+                p[axis] = lo[axis] - 5 if sign > 0 else hi[axis] + 5
+                h = see.ray_cast(p, v)
+                if h[0] is None or abs(h[1].dot(v)) < 0.2:
+                    continue
+                for q in see.find_nearest_range(h[0], 0.012):
+                    if q[2] == h[2] or q[1].dot(h[1]) < 0.999:
+                        continue
+                    c = [corners[k] for k in polys[q[2]]]
+                    w = [(c[(k + 1) % len(c)] - c[k]).cross(h[0] - c[k]).dot(q[1]) / max(1e-9, (c[(k + 1) % len(c)] - c[k]).length) for k in range(len(c))]
+                    if min(w) > 0.004:  # really inside the other face, not just beside it
+                        at.append([round(c, 3) for c in h[0]] + ["xyz"[axis]])
+                        break
+    return len(at), at if every else at[::max(1, len(at) // 12)]
+
+
+def export_hulls(kit, path):
+    """Write the collision solids as one GLB: each object is convex, so Hull fidelity in Studio is exact."""
+    objs = []
+    for i, pts in enumerate(kit.hulls):
+        bm = bmesh.new()
+        for p in pts:
+            bm.verts.new(p)
+        hull = bmesh.ops.convex_hull(bm, input=bm.verts)
+        bmesh.ops.delete(bm, geom=list({g for g in hull["geom_unused"] + hull["geom_interior"] if isinstance(g, bmesh.types.BMVert)}),
+                         context="VERTS")
+        mesh = bpy.data.meshes.new(f"Col_{i + 1:02d}")
+        bm.to_mesh(mesh)
+        bm.free()
+        o = bpy.data.objects.new(mesh.name, mesh)
+        bpy.context.scene.collection.objects.link(o)
+        objs.append(o)
+    for o in bpy.data.objects:
+        o.select_set(o in objs)
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_yup=True)
+    for o in objs:
+        bpy.data.objects.remove(o)
+    return len(objs)
 
 
 def material(atlas, glow):

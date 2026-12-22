@@ -17,6 +17,8 @@
   0.0,
   0.0
  ],
+ "z_fight": 0,
+ "z_fight_at": [],
  "name": "Bamboo_Fence",
  "budget": 1500,
  "about": "12-stud fence module. Posts sit on the module ends, so sections tile without gaps.",

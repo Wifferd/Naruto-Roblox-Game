@@ -17,6 +17,8 @@
   0.62,
   -0.74
  ],
+ "z_fight": 0,
+ "z_fight_at": [],
  "name": "Supply_Stack",
  "budget": 3500,
  "about": "Barrels, crates and sacks grouped as one prop for shop sides and training sheds.",

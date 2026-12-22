@@ -14,7 +14,7 @@ from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from nlo_kit import Kit, make_atlas  # noqa: E402
+from nlo_kit import Kit, make_atlas, z_fight  # noqa: E402
 
 OUT = os.path.join(HERE, "..", "..", "assets", "blender", "village_kit")
 VERSION = 1
@@ -54,7 +54,7 @@ def streamers(k, xs, y, z, s=0.5):
     """Folded paper streamers in three offset steps."""
     for x in xs:
         for i in range(3):
-            k.box((x + (0.16 if i % 2 else -0.06) * s * 2, y, z - s * (0.5 + 0.85 * i)), (s * 0.7, 0.05, s), "bone",
+            k.box((x + (0.16 if i % 2 else -0.06) * s * 2, y + 0.03 * (i % 2), z - s * (0.5 + 0.85 * i)), (s * 0.7, 0.05, s), "bone",
                   rot=(0, 9 if i % 2 else -9, 0), ch=0.01, jitter=0.02)
 
 
@@ -77,11 +77,11 @@ def crate(k, c, s, rot=0):
             k.box((sx * (x - e) / 2, sy * (y - e) / 2, z / 2), (e, e, z), "wood_dark")
     for sz in (e / 2, z - e / 2):
         for sy in (-1, 1):
-            k.box((0, sy * (y - e) / 2, sz), (x - e, e, e), "wood_dark", ch=0)
+            k.box((0, sy * (y - e) / 2, sz), (x - e, e * 0.7, e * 0.7), "wood_dark", ch=0)
         for sx in (-1, 1):
-            k.box((sx * (x - e) / 2, 0, sz), (e, y - e, e), "wood_dark", ch=0)
+            k.box((sx * (x - e) / 2, 0, sz), (e * 0.7, y - e, e * 0.85), "wood_dark", ch=0)
     for sy in (-1, 1):
-        k.beam((-x / 2 + e, sy * y * 0.465, e), (x / 2 - e, sy * y * 0.465, z - e), 0.12, e, "wood_light")
+        k.beam((-x / 2 + e, sy * (y * 0.48 - 0.07), e), (x / 2 - e, sy * (y * 0.48 - 0.07), z - e), 0.12, e, "wood_light")
     k.pop()
 
 
@@ -142,7 +142,7 @@ def Fire_Watch_Tower(k):
         k.beam((sx * 5.3, sy * 5.3, f + 7.0), (sx * 5.3 + (nx - sx) * 0.95, sy * 5.3 + (ny - sy) * 0.95, f + 8.6), 0.35,
                0.4, "wood_light", ch=0)
     for x in (-2.0, 2.0):
-        k.box((x, -5.3, f + 1.7), (0.5, 0.5, 3.4), "red", ch=0)
+        k.box((x, -5.3, f + 1.7), (0.58, 0.58, 3.4), "red", ch=0)
     # roof: hip with a short ridge
     zr = f + 9.1
     k.box((0, 0, zr + 0.35), (12.6, 12.6, 0.4), "wood_dark")
@@ -150,7 +150,7 @@ def Fire_Watch_Tower(k):
         x = -5.5 + i * 2.2
         k.box((x, 0, zr + 0.62), (0.45, 16.6, 0.42), "wood_light", ch=0)
         k.box((0, x, zr + 0.62), (16.6, 0.45, 0.42), "wood_light", ch=0)
-    k.roof(zr + 1.15, 9.0, 9.0, 1.8, 5.2, 1.3, rib=1.65, rr=0.29, th=0.4, ornament=1.25)
+    k.roof(zr + 0.85, 9.0, 9.0, 1.8, 5.2, 1.3, rib=1.65, rr=0.29, th=0.4, ornament=1.25)
     # bell, hung from a cross beam
     k.beam((-5.3, 0, f + 8.6), (5.3, 0, f + 8.6), 0.7, 0.8, "wood_dark")
     k.tube([(0, 0, f + 8.4), (0, 0, f + 6.7)], 0.16, "iron")
@@ -168,7 +168,7 @@ def Fire_Watch_Tower(k):
     for i in range(20):
         z = 1.2 + i * 1.5
         y = -b - 0.75 + (b - t - 1.15) * z / (H + 3.6)
-        k.beam((-1.3, y, z), (1.3, y, z), 0.3, 0.3, "wood_light", ch=0)
+        k.beam((-1.36, y, z), (1.36, y, z), 0.38, 0.3, "wood_light", ch=0)
     for z in (12.0, 20.5, 28.6):
         yl = -b - 0.75 + (b - t - 1.15) * z / (H + 3.6)
         for x in (-1.1, 1.1):
@@ -299,7 +299,7 @@ def Stone_Lantern(k):
 def Lantern_Post(k):
     """Street post with a curved arm, small tiled cap and one hanging paper lantern."""
     k.box((0, 0, 0.5), (1.9, 1.9, 1.0), "stone_dark", ch=0.18, taper=(0.85, 0.85))
-    k.box((0, 0, 5.8), (0.62, 0.62, 10.6), "wood_dark", ch=0.09)
+    k.box((0, 0, 6.2), (0.62, 0.62, 11.4), "wood_dark", ch=0.09)
     k.box((0, 0, 1.35), (0.9, 0.9, 0.6), "ink")
     k.box((0, 0, 8.4), (0.8, 0.8, 0.3), "red", ch=0)
     k.sweep([(-0.9, 0, 9.5), (0, 0, 9.55), (1.3, 0, 9.65), (2.5, 0, 9.95), (3.3, 0, 10.45)],
@@ -321,7 +321,7 @@ def Roof_Water_Tank(k):
             k.beam((sx * 2.9, sy * 2.9, 0.4), (sx * 2.6, sy * 2.6, 4.4), 0.7, 0.7, "wood_dark", ch=0.1)
             k.beam((sx * 2.88, sy * 2.88, 0.9), (sx * 2.65, -sy * 2.65, 3.9), 0.35, 0.4, "wood_light", ch=0)
         k.beam((-2.6, sx * 2.6, 3.9), (2.6, sx * 2.6, 3.9), 0.5, 0.6, "wood_dark", ext=0.8)
-        k.beam((-2.88, sx * 2.88, 0.9), (2.65, sx * 2.65, 3.9), 0.35, 0.4, "wood_light")
+        k.beam((-2.88, sx * 2.88, 0.9), (2.65, sx * 2.65, 3.9), 0.44, 0.4, "wood_light")
     k.box((0, 0, 4.4), (7.0, 7.0, 0.5), "wood_dark", ch=0.1)
     n = 20
     for i in range(n):
@@ -345,9 +345,9 @@ def Roof_Water_Tank(k):
     for x in (-0.6, 0.6):
         k.beam((3.75 + 0.35, x, 0), (3.75, x, 10.0), 0.16, 0.2, "wood_dark")
     for i in range(8):
-        k.beam((4.05 - i * 0.04, -0.7, 1.0 + i * 1.15), (4.05 - i * 0.04, 0.7, 1.0 + i * 1.15), 0.16, 0.18, "wood_light", ch=0)
+        k.beam((4.05 - i * 0.04, -0.75, 1.0 + i * 1.15), (4.05 - i * 0.04, 0.75, 1.0 + i * 1.15), 0.34, 0.18, "wood_light", ch=0)
     for x in (-0.6, 0.6):
-        k.beam((3.0, x, 9.5), (3.85, x, 9.5), 0.16, 0.2, "ink")
+        k.beam((3.0, x, 9.5), (3.95, x, 9.5), 0.16, 0.2, "ink")
 
 
 @asset(4000)
@@ -411,7 +411,7 @@ def Training_Dummy(k):
     k.lathe([(0.4, 5.3), (0.72, 5.5), (0.86, 6.0), (0.72, 6.5), (0.35, 6.8), (0.2, 6.85)], 12, "rope")
     k.lathe([(0.84, -0.17), (0.92, -0.14), (0.92, 0.14), (0.82, 0.17)], 12, "red", c=(0, 0, 6.1), hl=[1])
     for s, rz in ((-0.18, 18), (0.18, -12)):
-        k.box((s + 0.05, 1.05, 5.72), (0.26, 0.09, 1.0), "red", rot=(14, rz, 0), ch=0.03)
+        k.box((s + 0.05, 1.05 + 0.15 * max(s, 0), 5.72), (0.26, 0.09, 1.0), "red", rot=(14, rz, 0), ch=0.03)
     k.tube([(-2.7, 0, 4.45), (2.7, 0, 4.45)], 0.24, "wood", n=8)
     for sx in (-1, 1):
         k.lathe([(0.34, 0), (0.5, 0.1), (0.52, 1.05), (0.34, 1.15)], 10, "straw", c=(sx * 1.35, 0, 4.45), rot=(0, 90 * sx, 0))
@@ -436,7 +436,7 @@ def Throwing_Target(k):
         k.lathe([(r, -0.15), (r, 0.0), (r - 0.05, 0.05)], 20, c, c=(0, 0, z), hl=[1], jitter=0)
     for i in range(6):
         a = R(60 * i + 15)
-        k.beam((2.36 * math.cos(a), 2.36 * math.sin(a), -0.5), (2.36 * math.cos(a), 2.36 * math.sin(a), 0.35), 0.3, 0.2, "rope", ch=0.04)
+        k.beam((2.31 * math.cos(a), 2.31 * math.sin(a), -0.55), (2.31 * math.cos(a), 2.31 * math.sin(a), 0.41), 0.3, 0.27, "rope", ch=0.04)
     for x, y, tz, tx in ((0.5, 0.35, 20, 12), (-0.9, 0.7, -35, -10), (0.25, -1.1, 5, 16)):
         k.push((x, y, 0.55), (tx, tz * 0.4, tz), 1.35)
         k.add([(0, 0, -0.2), (0.2, 0, 0.42), (0, 0.07, 0.42), (-0.2, 0, 0.42), (0, -0.07, 0.42), (0, 0, 0.72)],
@@ -502,7 +502,7 @@ def Garden_Pond_Bridge(k):
     for i in range(N):
         t = -0.98 + 1.96 * (i + 0.5) / N
         x, z = arc(t)
-        k.box((x, 0, z + 0.1), (1.16, 5.6, 0.3), "wood", rot=(0, math.degrees(math.atan2(2 * H * t, L)), 0), jitter=0.08, ch=0.06)
+        k.box((x, 0, z + 0.1), (1.16, 5.5, 0.3), "wood", rot=(0, math.degrees(math.atan2(2 * H * t, L)), 0), jitter=0.08, ch=0.06)
     for sy in (-1, 1):
         path = [(arc(-1 + 2 * i / 14)[0], sy * 2.55, arc(-1 + 2 * i / 14)[1] - 0.3) for i in range(15)]
         k.sweep(path, [(-0.28, -0.45), (0.28, -0.45), (0.28, 0.38), (-0.28, 0.38)], "red", light=[0, 0, 0.12, 0], tone=-0.06)
@@ -516,7 +516,7 @@ def Garden_Pond_Bridge(k):
             t = -0.93 + 1.86 * i / 6
             x, z = arc(t)
             big = i in (0, 3, 6)
-            w = 0.62 if big else 0.42
+            w = 0.62 if big else 0.36
             k.box((x, sy * 2.6, z + (1.45 if big else 1.3)), (w, w, 3.7 if big else 3.0), "red", ch=0.08)
             if big:
                 k.lathe([(0.3, 0), (0.42, 0.12), (0.42, 0.3), (0.26, 0.42), (0.4, 0.72), (0.3, 1.0), (0, 1.3)], 8, "gold",
@@ -563,7 +563,7 @@ def Tea_Bench_Parasol(k):
     k.box((-0.4, 0, 1.83), (4.2, 3.3, 0.14), "red", ch=0.03)
     for sy in (-1, 1):
         k.sheet(lambda u, v, s=sy: (-2.5 + 4.2 * u, s * (1.68 + 0.08 * v * math.sin(u * 16)), 1.88 - 0.95 * v), 14, 2, 0.1, "red")
-        k.sheet(lambda u, v, s=sy: (-2.5 + 4.2 * u, s * (1.74 + 0.08 * math.sin(u * 16) * (0.8 + 0.2 * v)), 1.12 - 0.12 * v), 14, 1, 0.12, "gold")
+        k.sheet(lambda u, v, s=sy: (-2.54 + 4.28 * u, s * (1.74 + 0.08 * math.sin(u * 16) * (0.8 + 0.2 * v)), 1.12 - 0.12 * v), 14, 1, 0.12, "gold")
     # parasol
     px, py = 2.7, 2.3
     k.box((px, py, 0.4), (1.9, 1.9, 0.8), "stone_dark", ch=0.2, taper=(0.8, 0.8))
@@ -685,7 +685,7 @@ def clear():
         bpy.data.meshes.remove(m)
 
 
-def render(objs, name, size, folder, grass=False):
+def render(objs, name, size, folder, grass=False, setup_only=False):
     """Four views on parchment with a 5-stud figure for scale. The figure is never exported."""
     res, samples = int(os.environ.get("KIT_RES", 640)), int(os.environ.get("KIT_SAMPLES", 20))
     sc = bpy.context.scene
@@ -700,7 +700,7 @@ def render(objs, name, size, folder, grass=False):
         o = bpy.context.object
         o.scale = s
         o.data.materials.append(grey)
-    bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, -0.01))
+    bpy.ops.mesh.primitive_plane_add(size=3000, location=(0, 0, -0.01))
     ground = bpy.data.materials.get("Ground") or bpy.data.materials.new("Ground")
     ground.use_nodes = True
     ground.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.2, 0.3, 0.09, 1) if grass else (0.68, 0.6, 0.44, 1)
@@ -731,6 +731,8 @@ def render(objs, name, size, folder, grass=False):
         for o in [o for o in bpy.data.objects if o.name.startswith("Cube")]:
             bpy.data.objects.remove(o)
         bpy.ops.render.render(write_still=True)
+        return
+    if setup_only:
         return
     centre = Vector((-1.6, 0, dim.z * 0.48))
     r = max(6, (Vector((dim.x + 5, dim.y, max(dim.z, 5)))).length / 2)
@@ -788,11 +790,12 @@ def main():
             o.select_set(o in objs)
         bpy.ops.export_scene.gltf(filepath=os.path.join(path, f"{name}_v{VERSION}.glb"), export_format="GLB", use_selection=True,
                                   export_yup=True, export_apply=True)
+        rep["z_fight"], rep["z_fight_at"] = z_fight(objs, max(rep["size"]) / 110)
         rep.update(name=name, budget=budget, about=fn.__doc__, total=sum(rep["tris"].values()))
         with open(os.path.join(path, "report.json"), "w") as f:
             json.dump(rep, f, indent=1)
-        flag = "OK " if not (rep["open_edges"] or rep["degenerate"] or rep["floating"] or rep["total"] > budget) else "FIX"
-        print("KIT", flag, name, json.dumps({q: rep[q] for q in ("total", "budget", "size", "base_z", "open_edges", "degenerate", "floating", "floating_at")}),
+        flag = "OK " if not (rep["open_edges"] or rep["degenerate"] or rep["floating"] or rep["z_fight"] or rep["total"] > budget) else "FIX"
+        print("KIT", flag, name, json.dumps({q: rep[q] for q in ("total", "budget", "size", "base_z", "open_edges", "degenerate", "floating", "floating_at", "z_fight", "z_fight_at")}),
               flush=True)
         if folder:
             render(objs, name, rep["size"], folder)

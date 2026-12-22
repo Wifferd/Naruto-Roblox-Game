@@ -18,6 +18,8 @@
   0.0,
   0.0
  ],
+ "z_fight": 0,
+ "z_fight_at": [],
  "name": "Stone_Lantern",
  "budget": 1500,
  "about": "Carved six-sided garden lantern with a warm fire chamber.",
