@@ -1,0 +1,24 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 112,
+ "floating_at": [],
+ "tris": {
+  "Garden_Pond_Bridge_Body": 4182
+ },
+ "size": [
+  32.4,
+  20.51,
+  9.4
+ ],
+ "base_z": -0.347,
+ "centre_xy": [
+  0.0,
+  -0.61
+ ],
+ "name": "Garden_Pond_Bridge",
+ "budget": 5000,
+ "about": "Koi pond ringed with stones under a small vermilion arched bridge. The lawn centrepiece.",
+ "total": 4182
+}

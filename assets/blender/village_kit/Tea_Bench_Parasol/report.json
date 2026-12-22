@@ -1,0 +1,24 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 43,
+ "floating_at": [],
+ "tris": {
+  "Tea_Bench_Parasol_Body": 2324
+ },
+ "size": [
+  11.2,
+  11.18,
+  10.91
+ ],
+ "base_z": 0.0,
+ "centre_xy": [
+  1.86,
+  1.33
+ ],
+ "name": "Tea_Bench_Parasol",
+ "budget": 3500,
+ "about": "Low bench with a crimson cloth and a big paper parasol. A rest spot for the plaza and avenue.",
+ "total": 2324
+}

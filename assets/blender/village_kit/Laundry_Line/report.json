@@ -1,0 +1,24 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 25,
+ "floating_at": [],
+ "tris": {
+  "Laundry_Line_Body": 2680
+ },
+ "size": [
+  14.8,
+  4.85,
+  8.7
+ ],
+ "base_z": 0.0,
+ "centre_xy": [
+  0.0,
+  -1.52
+ ],
+ "name": "Laundry_Line",
+ "budget": 3000,
+ "about": "Two bamboo poles with hanging cloth. Puts signs of daily life in the residential yards.",
+ "total": 2680
+}

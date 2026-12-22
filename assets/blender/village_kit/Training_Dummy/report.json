@@ -1,0 +1,24 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 42,
+ "floating_at": [],
+ "tris": {
+  "Training_Dummy_Body": 2288
+ },
+ "size": [
+  5.4,
+  4.4,
+  6.9
+ ],
+ "base_z": 0.0,
+ "centre_xy": [
+  0.0,
+  0.0
+ ],
+ "name": "Training_Dummy",
+ "budget": 2500,
+ "about": "Straw striking dummy with rope binding, padded arms and a plain painted target disc.",
+ "total": 2288
+}

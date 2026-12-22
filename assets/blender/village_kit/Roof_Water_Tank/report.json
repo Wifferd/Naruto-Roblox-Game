@@ -1,0 +1,24 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 67,
+ "floating_at": [],
+ "tris": {
+  "Roof_Water_Tank_Body": 2952
+ },
+ "size": [
+  8.37,
+  8.76,
+  13.85
+ ],
+ "base_z": -0.003,
+ "centre_xy": [
+  0.0,
+  -0.23
+ ],
+ "name": "Roof_Water_Tank",
+ "budget": 3000,
+ "about": "Round stave water tank on stilts. Breaks up flat rooflines and gives rooftop runners cover.",
+ "total": 2952
+}

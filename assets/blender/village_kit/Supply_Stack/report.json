@@ -1,0 +1,24 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 46,
+ "floating_at": [],
+ "tris": {
+  "Supply_Stack_Body": 2380
+ },
+ "size": [
+  8.03,
+  6.15,
+  4.85
+ ],
+ "base_z": -0.046,
+ "centre_xy": [
+  0.62,
+  -0.74
+ ],
+ "name": "Supply_Stack",
+ "budget": 3500,
+ "about": "Barrels, crates and sacks grouped as one prop for shop sides and training sheds.",
+ "total": 2380
+}

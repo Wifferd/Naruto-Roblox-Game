@@ -1,0 +1,24 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 35,
+ "floating_at": [],
+ "tris": {
+  "Bamboo_Fence_Body": 1244
+ },
+ "size": [
+  13.05,
+  1.12,
+  5.57
+ ],
+ "base_z": 0.0,
+ "centre_xy": [
+  0.0,
+  0.0
+ ],
+ "name": "Bamboo_Fence",
+ "budget": 1500,
+ "about": "12-stud fence module. Posts sit on the module ends, so sections tile without gaps.",
+ "total": 1244
+}

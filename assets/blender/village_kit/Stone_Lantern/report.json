@@ -1,0 +1,25 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 20,
+ "floating_at": [],
+ "tris": {
+  "Stone_Lantern_Body": 850,
+  "Stone_Lantern_Glow": 20
+ },
+ "size": [
+  4.84,
+  4.27,
+  8.23
+ ],
+ "base_z": -0.033,
+ "centre_xy": [
+  0.0,
+  0.0
+ ],
+ "name": "Stone_Lantern",
+ "budget": 1500,
+ "about": "Carved six-sided garden lantern with a warm fire chamber.",
+ "total": 870
+}

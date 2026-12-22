@@ -1,0 +1,24 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 108,
+ "floating_at": [],
+ "tris": {
+  "Wayside_Shrine_Body": 3722
+ },
+ "size": [
+  11.23,
+  11.56,
+  12.26
+ ],
+ "base_z": -0.055,
+ "centre_xy": [
+  -0.04,
+  0.38
+ ],
+ "name": "Wayside_Shrine",
+ "budget": 4500,
+ "about": "Little raised shrine with a rope, paper streamers and an offering box. Marks lanes and forest paths.",
+ "total": 3722
+}

@@ -17,6 +17,7 @@ Run them **one at a time**: only one session writes to Studio at once.
 | 06 | Soundtrack | ComfyUI + ACE-Step | none |
 | 07 | Tutorial | your tutorial flow | 04, 05 |
 | 08 | Family check and performance | none | all the others |
+| 09 | Village kit: fill the empty areas | none (meshes are done) | run it before 08 |
 
 Setup for Blender MCP and ComfyUI: `docs/NLO-ai-toolchain.md`.
 
