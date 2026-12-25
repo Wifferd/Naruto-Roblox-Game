@@ -21,6 +21,7 @@ Run them **one at a time**: only one session writes to Studio at once.
 | 10 | Academy, Library and Hospital: swap in the new meshes | none (meshes are done) | run it before 08; replaces those three in 01 |
 | 11 | Main Gate and Exam Arena: swap in the new meshes | none (meshes are done) | run it before 08; replaces those two in 01 |
 | 12 | Mist village: survey, layout plan and blockout | none | separate from the main village; the user approves the plan and the blockout |
+| 13 | Mist village kit: import the ten models, add the mist and boat scripts | none (models and scripts are done) | after the layout in 12 is approved |
 
 Setup for Blender MCP and ComfyUI: `docs/NLO-ai-toolchain.md`.
 

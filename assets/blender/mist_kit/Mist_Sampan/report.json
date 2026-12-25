@@ -1,0 +1,42 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 22,
+ "floating_at": [],
+ "tris": {
+  "Mist_Sampan_Body": 1480,
+  "Mist_Sampan_Glow": 60
+ },
+ "size": [
+  7.18,
+  24.38,
+  8.15
+ ],
+ "base_z": -0.95,
+ "centre_xy": [
+  0.0,
+  0.0
+ ],
+ "collision_solids": 12,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Sampan",
+ "budget": 6000,
+ "about": "Flat river boat with a woven canopy and a stern lantern. Its waterline is at zero, bow to the front.",
+ "total": 1540,
+ "rooms": [],
+ "test": {
+  "routes": {}
+ },
+ "centre": [
+  0.0,
+  0.0,
+  3.12
+ ],
+ "collision_centre": [
+  0.0,
+  0.0,
+  0.96
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 12,
+ "floating_at": [],
+ "tris": {
+  "Mist_Harbour_Lamp_Body": 444,
+  "Mist_Harbour_Lamp_Glow": 60
+ },
+ "size": [
+  6.92,
+  3.51,
+  16.91
+ ],
+ "base_z": 0.0,
+ "centre_xy": [
+  1.71,
+  0.0
+ ],
+ "collision_solids": 2,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Harbour_Lamp",
+ "budget": 2200,
+ "about": "Leaning driftwood lamp with a hooked arm. Its amber light marks the path through the haze.",
+ "total": 504,
+ "rooms": [],
+ "test": {
+  "routes": {}
+ },
+ "centre": [
+  1.71,
+  0.0,
+  8.46
+ ],
+ "collision_centre": [
+  0.0,
+  0.0,
+  7.5
+ ]
+}

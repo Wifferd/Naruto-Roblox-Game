@@ -1,0 +1,46 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 45,
+ "floating_at": [],
+ "tris": {
+  "Mist_Canal_Steps_Body": 1996
+ },
+ "size": [
+  24.05,
+  10.85,
+  13.4
+ ],
+ "base_z": -10.0,
+ "centre_xy": [
+  0.03,
+  -1.83
+ ],
+ "collision_solids": 7,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Canal_Steps",
+ "budget": 3000,
+ "about": "24-stud canal wall with steps down to a boat landing just above the water. Swaps with the plain wall.",
+ "total": 1996,
+ "rooms": [],
+ "test": {
+  "routes": {
+   "down": [
+    "ok, ends at height",
+    15.7
+   ]
+  }
+ },
+ "centre": [
+  0.03,
+  -1.83,
+  -3.3
+ ],
+ "collision_centre": [
+  0.0,
+  -1.7,
+  -4.95
+ ]
+}

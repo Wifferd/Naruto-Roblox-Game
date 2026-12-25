@@ -1,0 +1,52 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 149,
+ "floating_at": [],
+ "tris": {
+  "Mist_Canal_Bridge_Body": 6684,
+  "Mist_Canal_Bridge_Glow": 120
+ },
+ "size": [
+  49.5,
+  18.72,
+  24.8
+ ],
+ "base_z": -10.0,
+ "centre_xy": [
+  0.0,
+  0.0
+ ],
+ "collision_solids": 40,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Canal_Bridge",
+ "budget": 8000,
+ "about": "Arched stone bridge over a 28-stud canal, with room for a boat below and lamps to find it in the mist.",
+ "total": 6804,
+ "rooms": [],
+ "test": {
+  "routes": {
+   "across": [
+    "ok, ends at height",
+    0.0
+   ],
+   "edge": [
+    "ok, ends at height",
+    0.0
+   ]
+  },
+  "boat_blocked": []
+ },
+ "centre": [
+  0.0,
+  0.0,
+  2.4
+ ],
+ "collision_centre": [
+  0.0,
+  0.0,
+  -0.9
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 43,
+ "floating_at": [],
+ "tris": {
+  "Mist_Rope_Walk_Body": 1332
+ },
+ "size": [
+  30.8,
+  7.6,
+  6.91
+ ],
+ "base_z": -2.21,
+ "centre_xy": [
+  0.0,
+  0.0
+ ],
+ "collision_solids": 12,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Rope_Walk",
+ "budget": 5500,
+ "about": "24-stud slack plank walk to string between rooftops. Its feet stand on the roofs at each end.",
+ "total": 1332,
+ "rooms": [],
+ "test": {
+  "routes": {
+   "across": [
+    "ok, ends at height",
+    0.6
+   ]
+  }
+ },
+ "centre": [
+  0.0,
+  0.0,
+  1.25
+ ],
+ "collision_centre": [
+  0.0,
+  0.0,
+  1.27
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 35,
+ "floating_at": [],
+ "tris": {
+  "Mist_Canal_Wall_Body": 1678
+ },
+ "size": [
+  24.0,
+  5.2,
+  12.25
+ ],
+ "base_z": -10.0,
+ "centre_xy": [
+  0.0,
+  1.0
+ ],
+ "collision_solids": 5,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Canal_Wall",
+ "budget": 2500,
+ "about": "24-stud canal wall. Repeats end to end; the water side faces the front and has worn fender piles.",
+ "total": 1678,
+ "rooms": [],
+ "test": {
+  "routes": {
+   "top": [
+    "ok, ends at height",
+    0.1
+   ]
+  }
+ },
+ "centre": [
+  0.0,
+  1.0,
+  -3.88
+ ],
+ "collision_centre": [
+  0.0,
+  1.12,
+  -3.9
+ ]
+}

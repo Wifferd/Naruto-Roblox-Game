@@ -1,0 +1,46 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 39,
+ "floating_at": [],
+ "tris": {
+  "Mist_Jetty_Body": 1700
+ },
+ "size": [
+  13.83,
+  23.9,
+  12.8
+ ],
+ "base_z": -10.0,
+ "centre_xy": [
+  0.0,
+  0.0
+ ],
+ "collision_solids": 5,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Jetty",
+ "budget": 4500,
+ "about": "12 by 24 timber jetty section on piles. Repeats front to back, level with the canal edge.",
+ "total": 1700,
+ "rooms": [],
+ "test": {
+  "routes": {
+   "out": [
+    "ok, ends at height",
+    0.0
+   ]
+  }
+ },
+ "centre": [
+  0.0,
+  0.0,
+  -3.6
+ ],
+ "collision_centre": [
+  0.0,
+  0.0,
+  -3.6
+ ]
+}

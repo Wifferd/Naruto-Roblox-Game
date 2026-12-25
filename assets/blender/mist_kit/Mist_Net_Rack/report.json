@@ -1,0 +1,41 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 34,
+ "floating_at": [],
+ "tris": {
+  "Mist_Net_Rack_Body": 1776
+ },
+ "size": [
+  14.8,
+  8.19,
+  10.14
+ ],
+ "base_z": -0.071,
+ "centre_xy": [
+  0.0,
+  -1.23
+ ],
+ "collision_solids": 3,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Net_Rack",
+ "budget": 4500,
+ "about": "Drying frame with a slack fishing net, floats and a fish basket. Fills quaysides and back yards.",
+ "total": 1776,
+ "rooms": [],
+ "test": {
+  "routes": {}
+ },
+ "centre": [
+  0.0,
+  -1.23,
+  5.0
+ ],
+ "collision_centre": [
+  0.0,
+  -1.45,
+  4.5
+ ]
+}

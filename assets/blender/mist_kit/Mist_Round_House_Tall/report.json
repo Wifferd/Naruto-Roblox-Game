@@ -1,0 +1,62 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 230,
+ "floating_at": [],
+ "tris": {
+  "Mist_Round_House_Tall_Body": 9820,
+  "Mist_Round_House_Tall_Glow": 720
+ },
+ "size": [
+  37.75,
+  37.75,
+  53.9
+ ],
+ "base_z": 0.0,
+ "centre_xy": [
+  0.0,
+  0.0
+ ],
+ "collision_solids": 115,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Round_House_Tall",
+ "budget": 16000,
+ "about": "Three stacked round storeys, each narrower than the last, under tiled rain skirts. Enterable ground floor.",
+ "total": 10540,
+ "rooms": [
+  {
+   "name": "Ground floor",
+   "radius": 11.9,
+   "floor": 0.72,
+   "height": 14.8
+  }
+ ],
+ "test": {
+  "routes": {
+   "door": [
+    "ok, ends at height",
+    0.6
+   ]
+  },
+  "door_blocked": [],
+  "roof": {
+   "samples": 3064,
+   "over_4_studs_off": 184,
+   "median_gap": 0.24,
+   "p95_gap": 0.35,
+   "steepest_walkable": 33
+  }
+ },
+ "centre": [
+  0.0,
+  0.0,
+  26.95
+ ],
+ "collision_centre": [
+  0.0,
+  0.0,
+  26.9
+ ]
+}

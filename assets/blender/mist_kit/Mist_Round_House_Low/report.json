@@ -1,0 +1,62 @@
+{
+ "open_edges": 0,
+ "degenerate": 0,
+ "floating": 0,
+ "pieces": 112,
+ "floating_at": [],
+ "tris": {
+  "Mist_Round_House_Low_Body": 4698,
+  "Mist_Round_House_Low_Glow": 240
+ },
+ "size": [
+  42.64,
+  42.49,
+  21.95
+ ],
+ "base_z": 0.0,
+ "centre_xy": [
+  0.0,
+  0.0
+ ],
+ "collision_solids": 55,
+ "z_fight": 0,
+ "z_fight_at": [],
+ "name": "Mist_Round_House_Low",
+ "budget": 13000,
+ "about": "Single-storey round shop with a sea-green awning, a counter window and a roof broad enough to fight on.",
+ "total": 4938,
+ "rooms": [
+  {
+   "name": "Shop",
+   "radius": 14.1,
+   "floor": 0.72,
+   "height": 14.6
+  }
+ ],
+ "test": {
+  "routes": {
+   "door": [
+    "ok, ends at height",
+    0.6
+   ]
+  },
+  "door_blocked": [],
+  "roof": {
+   "samples": 3036,
+   "over_4_studs_off": 0,
+   "median_gap": 0.2,
+   "p95_gap": 0.34,
+   "steepest_walkable": 24
+  }
+ },
+ "centre": [
+  0.0,
+  0.0,
+  10.97
+ ],
+ "collision_centre": [
+  0.0,
+  0.0,
+  10.95
+ ]
+}
